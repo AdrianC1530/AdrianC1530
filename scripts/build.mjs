@@ -3,50 +3,59 @@
  * Las cifras de actividad cambian cada día y las dibuja scripts/actividad.mjs.
  * Uso: node scripts/build.mjs
  *
- * Todo se dibuja con la misma matriz de puntos de adriancarrillo.dev.
+ * Todo sigue el diseño de adriancarrillo.dev: fondo oscuro, una sola luz y el dato real en grande.
  * No hay dependencias: solo Node 20 o superior.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { logos } from './logos.mjs';
-import { C, circle, figure, layout, n, panel } from './puntos.mjs';
+import { C, ancho, figura, n, panel, texto } from './tipo.mjs';
 
 const OUT = new URL('../assets/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
 
-// ---------- 1. Cabecera: el nombre se enciende de izquierda a derecha ----------
+// ---------- 1. Cabecera: el nombre y, flotando al lado, piezas de sus sistemas ----------
+/** Una pieza de vidrio: una píldora con un rótulo o, si lleva dato, una tarjeta con el dato en grande. */
+function pieza({ x, y, rotulo, dato, tono = '91,140,255', lejos = 0, i }) {
+  const sr = 19;
+  const wr = ancho(rotulo, sr, -0.01);
+  const wd = dato ? ancho(dato, 40, -0.04) : 0;
+  const w = Math.max(wr + 46, wd + 36) + 18;
+  const h = dato ? 104 : 44;
+  const cuerpo =
+    `<rect width="${n(w)}" height="${h}" rx="${dato ? 18 : 22}" fill="#141a2c" fill-opacity=".92" stroke="#fff" stroke-opacity=".16"/>` +
+    `<circle cx="22" cy="${dato ? 28 : 22}" r="5" fill="rgb(${tono})"/><circle cx="22" cy="${dato ? 28 : 22}" r="9" fill="rgb(${tono})" fill-opacity=".22"/>` +
+    texto(rotulo, { x: 38, y: dato ? 35 : 29, size: sr, espaciado: -0.01, fill: dato ? C.ink2 : C.ink }) +
+    (dato ? texto(dato, { x: 18, y: 82, size: 40, espaciado: -0.04 }) : '');
+  return `<g transform="translate(${x} ${y})" opacity="${1 - lejos}"><g class="p" style="animation-delay:${-i * 1.3}s;animation-duration:${5.5 + (i % 3) * 1.4}s">${cuerpo}</g></g>`;
+}
+
 function header() {
   const w = 1200;
   const h = 400;
-  const pitch = 20;
-  const r = pitch * 0.4;
-  const name = layout(['ADRIÁN', 'CARRILLO'], { accents: true });
-  const col0 = 3;
-  const row0 = 1;
-
-  // Un grupo por columna, para encenderlas una tras otra.
-  const columns = new Map();
-  for (const [x, y] of name.dots) columns.set(x, [...(columns.get(x) ?? []), y]);
-  const lit = [...columns.entries()]
-    .sort((a, b) => a[0] - b[0])
-    .map(([x, ys]) => `<g class="c" style="animation-delay:${x * 24}ms">${ys.map((y) => circle(col0 + x, row0 + y, pitch, r)).join('')}</g>`)
-    .join('\n');
-
-  // Destellos: de vez en cuando sube un punto de luz por una columna del fondo.
-  const sparks = [
-    [54, 0],
-    [57, 3.5],
-  ]
-    .map(([col, delay]) => `<circle class="s" cx="${(col + 0.5) * pitch}" cy="${h + pitch}" r="${n(pitch * 0.2)}" style="animation-delay:${delay}s"/>`)
-    .join('');
-
+  const nombre = 'Adrián Carrillo';
+  const size = 104;
+  const piezas = [
+    { x: 760, y: 54, rotulo: 'Mesa 4', dato: '$38.40' },
+    { x: 968, y: 96, rotulo: 'Cocina · Listo', tono: '61,220,151', lejos: 0.5 },
+    { x: 700, y: 190, rotulo: 'Factura autorizada', tono: '61,220,151' },
+    { x: 928, y: 214, rotulo: 'Facturado hoy', dato: '$1,245.30' },
+    { x: 724, y: 300, rotulo: 'Reserva preaprobada', tono: '61,220,151', lejos: 0.15 },
+  ];
   const style = `
-.c{fill:${C.ink};animation:on .7s both}
-.s{fill:${C.accent};opacity:0;animation:up 7s linear infinite}
-@keyframes on{0%{opacity:0;fill:${C.accent}}55%{opacity:1;fill:${C.accent}}100%{opacity:1;fill:${C.ink}}}
-@keyframes up{0%{opacity:0;transform:translateY(0)}6%{opacity:.9}30%{opacity:.9}36%,100%{opacity:0;transform:translateY(-${h + pitch * 2}px)}}
-@media (prefers-reduced-motion:reduce){.c,.s{animation:none}}
+.p{animation:flota 6s ease-in-out infinite alternate}
+.e{animation:entra 1s both}
+@keyframes flota{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
+@keyframes entra{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.p,.e{animation:none}}
 `;
-  return panel({ w, h, pitch, title: 'Adrián Carrillo', style, body: `${lit}\n${sparks}` });
+  const body = `<g class="e">
+${texto(nombre, { x: 50, y: 218, size, espaciado: -0.055 })}
+${texto('adriancarrillo.dev', { x: 56, y: 268, size: 24, espaciado: -0.01, fill: C.ink2 })}
+</g>
+<g class="e" style="animation-delay:.25s">
+${piezas.map((p, i) => pieza({ ...p, i })).join('\n')}
+</g>`;
+  return panel({ w, h, foco: [0.74, 0.5], title: 'Adrián Carrillo', style, body });
 }
 
 // ---------- 2. Las tecnologías pasan en una línea ----------
@@ -61,12 +70,13 @@ function techLine() {
   const w = 1200;
   const h = 120;
   const size = 44;
-  const step = 120;
+  const step = 124;
   const total = TECH.length * step;
   const one = TECH.map((key, i) => {
     if (!logos[key]) throw new Error(`Falta el logo «${key}»`);
     const x = i * step + (step - size) / 2;
-    return `<path transform="translate(${x} ${(h - size) / 2}) scale(${n(size / 24)})" d="${logos[key]}"/><circle cx="${i * step}" cy="${h / 2}" r="2.5" fill="${C.line2}"/>`;
+    // Entre uno y otro, una barra fina.
+    return `<path transform="translate(${x} ${(h - size) / 2}) scale(${n(size / 24)})" d="${logos[key]}"/><path d="M${i * step + 4} ${h / 2 - 14}l-8 28" stroke="#fff" stroke-opacity=".2" fill="none"/>`;
   }).join('\n');
   const style = `
 .t{animation:pass ${TECH.length * 3}s linear infinite}
@@ -88,7 +98,7 @@ ${one}
 <rect width="${w}" height="${h}" fill="${C.bg}"/>
 <g mask="url(#edges)"><g class="t"><use href="#set"/><use href="#set" x="${total}"/></g></g>
 </g>
-<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="19.5" fill="none" stroke="${C.line}"/>
+<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="19.5" fill="none" stroke="#fff" stroke-opacity=".1"/>
 </svg>
 `;
 }
@@ -96,11 +106,12 @@ ${one}
 // ---------- Salida ----------
 const files = {
   'header.svg': header(),
-  // El fondo de cada cifra es el tono de su tarjeta en el sitio.
-  'cifra-sri.svg': figure({ text: '0', scale: 2, bg: '#10254A', title: '0 facturas duplicadas' }),
-  'cifra-taxibocarchi.svg': figure({ text: '88,3 %', scale: 1, bg: '#1C1A17', title: '88,3 % de F1 del modelo' }),
-  'cifra-aurum.svg': figure({ text: '3', scale: 2, bg: '#14110B', title: '3 pasos para reservar con anticipo' }),
-  'cifra-tienda.svg': figure({ text: 'OFFLINE', scale: 1, bg: '#171D3A', title: 'Funciona sin internet' }),
+  // La luz de cada cifra es la de su proyecto en el sitio.
+  'cifra-pos.svg': figura({ text: '4 en 1', luz: '38,92,255', w: 1200, nota: 'Mesero, caja, cocina y cliente en la misma app', title: '4 en 1: mesero, caja, cocina y cliente en la misma app' }),
+  'cifra-sri.svg': figura({ text: '0', luz: '56,132,255', title: '0 facturas duplicadas' }),
+  'cifra-taxibocarchi.svg': figura({ text: '88,3 %', luz: '255,92,80', title: '88,3 % de F1 del modelo' }),
+  'cifra-aurum.svg': figura({ text: '3', luz: '214,170,78', title: '3 pasos para reservar con anticipo' }),
+  'cifra-tienda.svg': figura({ text: 'Offline', luz: '104,116,255', title: 'Funciona sin internet' }),
   'tecnologias.svg': techLine(),
 };
 for (const [name, svg] of Object.entries(files)) {

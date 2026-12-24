@@ -1,13 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" width="600" height="240" role="img">
 <title>0 facturas duplicadas</title>
 <defs>
-<pattern id="off" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.08" fill="#fff" fill-opacity=".13"/></pattern>
+<radialGradient id="a" cx="0.3" cy="0.45" r=".62"><stop offset="0" stop-color="rgb(56,132,255)" stop-opacity=".42"/><stop offset="1" stop-color="rgb(56,132,255)" stop-opacity="0"/></radialGradient>
+<radialGradient id="b" cx=".5" cy="1.1" r=".6"><stop offset="0" stop-color="rgb(56,132,255)" stop-opacity=".3"/><stop offset="1" stop-color="rgb(56,132,255)" stop-opacity="0"/></radialGradient>
 <clipPath id="clip"><rect width="600" height="240" rx="20"/></clipPath>
 </defs>
 <g clip-path="url(#clip)">
-<rect width="600" height="240" fill="#10254A"/>
-<rect width="600" height="240" fill="url(#off)"/>
-<g fill="#F3F4F6"><circle cx="78" cy="42" r="4.8"/><circle cx="90" cy="42" r="4.8"/><circle cx="78" cy="54" r="4.8"/><circle cx="90" cy="54" r="4.8"/><circle cx="102" cy="42" r="4.8"/><circle cx="114" cy="42" r="4.8"/><circle cx="102" cy="54" r="4.8"/><circle cx="114" cy="54" r="4.8"/><circle cx="126" cy="42" r="4.8"/><circle cx="138" cy="42" r="4.8"/><circle cx="126" cy="54" r="4.8"/><circle cx="138" cy="54" r="4.8"/><circle cx="54" cy="66" r="4.8"/><circle cx="66" cy="66" r="4.8"/><circle cx="54" cy="78" r="4.8"/><circle cx="66" cy="78" r="4.8"/><circle cx="150" cy="66" r="4.8"/><circle cx="162" cy="66" r="4.8"/><circle cx="150" cy="78" r="4.8"/><circle cx="162" cy="78" r="4.8"/><circle cx="54" cy="90" r="4.8"/><circle cx="66" cy="90" r="4.8"/><circle cx="54" cy="102" r="4.8"/><circle cx="66" cy="102" r="4.8"/><circle cx="150" cy="90" r="4.8"/><circle cx="162" cy="90" r="4.8"/><circle cx="150" cy="102" r="4.8"/><circle cx="162" cy="102" r="4.8"/><circle cx="54" cy="114" r="4.8"/><circle cx="66" cy="114" r="4.8"/><circle cx="54" cy="126" r="4.8"/><circle cx="66" cy="126" r="4.8"/><circle cx="150" cy="114" r="4.8"/><circle cx="162" cy="114" r="4.8"/><circle cx="150" cy="126" r="4.8"/><circle cx="162" cy="126" r="4.8"/><circle cx="54" cy="138" r="4.8"/><circle cx="66" cy="138" r="4.8"/><circle cx="54" cy="150" r="4.8"/><circle cx="66" cy="150" r="4.8"/><circle cx="150" cy="138" r="4.8"/><circle cx="162" cy="138" r="4.8"/><circle cx="150" cy="150" r="4.8"/><circle cx="162" cy="150" r="4.8"/><circle cx="54" cy="162" r="4.8"/><circle cx="66" cy="162" r="4.8"/><circle cx="54" cy="174" r="4.8"/><circle cx="66" cy="174" r="4.8"/><circle cx="150" cy="162" r="4.8"/><circle cx="162" cy="162" r="4.8"/><circle cx="150" cy="174" r="4.8"/><circle cx="162" cy="174" r="4.8"/><circle cx="78" cy="186" r="4.8"/><circle cx="90" cy="186" r="4.8"/><circle cx="78" cy="198" r="4.8"/><circle cx="90" cy="198" r="4.8"/><circle cx="102" cy="186" r="4.8"/><circle cx="114" cy="186" r="4.8"/><circle cx="102" cy="198" r="4.8"/><circle cx="114" cy="198" r="4.8"/><circle cx="126" cy="186" r="4.8"/><circle cx="138" cy="186" r="4.8"/><circle cx="126" cy="198" r="4.8"/><circle cx="138" cy="198" r="4.8"/></g>
+<rect width="600" height="240" fill="#07080B"/>
+<rect width="600" height="240" fill="url(#a)"/>
+<rect width="600" height="240" fill="url(#b)"/>
+<g fill="#F3F4F6"><path transform="translate(37.2 179.5) scale(0.17)" d="M336 10Q249 10 183-37Q117-85 80-169Q43-254 43-363Q43-472 80-554Q117-637 183-683Q249-730 336-730Q423-730 489-683Q554-637 591-554Q628-472 628-363Q628-253 591-169Q554-85 488-37Q422 10 336 10M336-81Q393-81 433-116Q473-152 494-215Q514-279 514-364Q514-448 494-510Q473-572 434-605Q394-639 336-639Q277-639 238-605Q198-571 178-509Q157-448 157-364Q157-279 178-215Q199-151 239-116Q278-81 336-81"/></g>
 </g>
-<rect x=".5" y=".5" width="599" height="239" rx="19.5" fill="none" stroke="#262A31"/>
+<rect x=".5" y=".5" width="599" height="239" rx="19.5" fill="none" stroke="#fff" stroke-opacity=".1"/>
 </svg>

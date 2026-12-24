@@ -1,10 +1,10 @@
-[![Adrián Carrillo, escrito con una matriz de puntos de luz](assets/header.svg)][sitio]
+[![Adrián Carrillo, con piezas de sus sistemas flotando al lado: una mesa, una factura autorizada, una reserva](assets/header.svg)][sitio]
 
 ### Usted conoce su negocio. Yo lo convierto en software.
 
-Soy Adrián, ingeniero en TI y desarrollador full-stack. Hago sistemas a medida para negocios: facturación electrónica, reservas, inventario e IoT. Me adapto a lo que cada cliente necesita y saco sus ideas adelante.
+Soy Adrián, ingeniero en TI y desarrollador full-stack. Hago sistemas a medida para negocios: puntos de venta, facturación electrónica, reservas, inventario e IoT. Me adapto a lo que cada cliente necesita y saco sus ideas adelante.
 
-<sub>IT engineer and full-stack developer. I build custom systems for businesses: electronic invoicing, bookings, inventory and IoT.</sub>
+<sub>IT engineer and full-stack developer. I build custom systems for businesses: point of sale, electronic invoicing, bookings, inventory and IoT.</sub>
 
 **[Ver mi trabajo en adriancarrillo.dev][sitio]**
 
@@ -15,6 +15,12 @@ Soy Adrián, ingeniero en TI y desarrollador full-stack. Hago sistemas a medida 
 - Abierto a proyectos freelance.
 
 ## Lo que he construido
+
+[![4 en 1: mesero, caja, cocina y cliente en la misma app](assets/cifra-pos.svg)][caso-pos]
+
+**[Punto de venta para restaurantes][caso-pos]**<br>
+Mesas, cocina, caja y factura en un solo sistema. Si se cae el internet, el local sigue atendiendo. En producción.<br>
+<sub>Flutter, Laravel, PostgreSQL, React</sub>
 
 <table>
 <tr>
@@ -115,6 +121,7 @@ Días de mi racha más larga
 <!-- Todas las direcciones están en este bloque. -->
 
 [sitio]: https://adriancarrillo.dev
+[caso-pos]: https://adriancarrillo.dev/proyectos/punto-de-venta/
 [caso-sri]: https://adriancarrillo.dev/proyectos/facturador-sri/
 [caso-taxibocarchi]: https://adriancarrillo.dev/proyectos/taxibocarchi/
 [caso-aurum]: https://adriancarrillo.dev/proyectos/aurum-vip-club/

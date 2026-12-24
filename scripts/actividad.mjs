@@ -8,7 +8,7 @@
  * En GitHub:   lo ejecuta cada día .github/workflows/actividad.yml
  */
 import { writeFileSync } from 'node:fs';
-import { C, figure } from './puntos.mjs';
+import { figura } from './tipo.mjs';
 
 const LOGIN = process.env.GITHUB_REPOSITORY_OWNER || 'AdrianC1530';
 const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
@@ -44,9 +44,7 @@ const figures = {
   'actividad-racha.svg': [longest, 'días seguidos: la racha más larga'],
 };
 for (const [name, [value, label]] of Object.entries(figures)) {
-  // Hasta 4 cifras caben a doble tamaño; con más, a tamaño normal.
-  const text = String(value);
-  const svg = figure({ text, scale: text.length <= 4 ? 2 : 1, bg: C.bg, title: `${value} ${label}` });
+  const svg = figura({ text: String(value), title: `${value} ${label}` });
   writeFileSync(new URL(`../assets/${name}`, import.meta.url), svg);
   console.log(name.padEnd(32), value, label);
 }
