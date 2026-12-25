@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" width="600" height="240" role="img">
-<title>121 días con actividad en el último año</title>
+<title>122 días con actividad en el último año</title>
 <defs>
 <radialGradient id="a" cx="0.3" cy="0.45" r=".62"><stop offset="0" stop-color="rgb(38,92,255)" stop-opacity=".42"/><stop offset="1" stop-color="rgb(38,92,255)" stop-opacity="0"/></radialGradient>
 <radialGradient id="b" cx=".5" cy="1.1" r=".6"><stop offset="0" stop-color="rgb(38,92,255)" stop-opacity=".3"/><stop offset="1" stop-color="rgb(38,92,255)" stop-opacity="0"/></radialGradient>
@@ -9,7 +9,7 @@
 <rect width="600" height="240" fill="#07080B"/>
 <rect width="600" height="240" fill="url(#a)"/>
 <rect width="600" height="240" fill="url(#b)"/>
-<g fill="#F3F4F6"><path transform="translate(37.2 179.5) scale(0.17)" d="M315 0L212 0L212-584Q201-571 186-558Q154-531 112-511Q70-492 23-484L23-586Q67-593 109-612Q151-632 184-660Q217-689 233-720L315-720"/><path transform="translate(93.98 179.5) scale(0.17)" d="M527 0L35 0L35-87Q140-173 211-237Q281-301 323-351Q365-401 383-442Q401-483 401-524Q401-580 369-611Q336-643 279-643Q220-643 183-608Q146-574 137-511L29-511Q39-610 107-670Q174-730 285-730Q391-730 453-674Q514-618 514-520Q514-470 496-420Q477-371 435-317Q393-264 323-200Q267-149 191-87L527-87"/><path transform="translate(178.3 179.5) scale(0.17)" d="M315 0L212 0L212-584Q201-571 186-558Q154-531 112-511Q70-492 23-484L23-586Q67-593 109-612Q151-632 184-660Q217-689 233-720L315-720"/></g>
+<g fill="#F3F4F6"><path transform="translate(37.2 179.5) scale(0.17)" d="M315 0L212 0L212-584Q201-571 186-558Q154-531 112-511Q70-492 23-484L23-586Q67-593 109-612Q151-632 184-660Q217-689 233-720L315-720"/><path transform="translate(93.98 179.5) scale(0.17)" d="M527 0L35 0L35-87Q140-173 211-237Q281-301 323-351Q365-401 383-442Q401-483 401-524Q401-580 369-611Q336-643 279-643Q220-643 183-608Q146-574 137-511L29-511Q39-610 107-670Q174-730 285-730Q391-730 453-674Q514-618 514-520Q514-470 496-420Q477-371 435-317Q393-264 323-200Q267-149 191-87L527-87"/><path transform="translate(178.3 179.5) scale(0.17)" d="M527 0L35 0L35-87Q140-173 211-237Q281-301 323-351Q365-401 383-442Q401-483 401-524Q401-580 369-611Q336-643 279-643Q220-643 183-608Q146-574 137-511L29-511Q39-610 107-670Q174-730 285-730Q391-730 453-674Q514-618 514-520Q514-470 496-420Q477-371 435-317Q393-264 323-200Q267-149 191-87L527-87"/></g>
 </g>
 <rect x=".5" y=".5" width="599" height="239" rx="19.5" fill="none" stroke="#fff" stroke-opacity=".1"/>
 </svg>
